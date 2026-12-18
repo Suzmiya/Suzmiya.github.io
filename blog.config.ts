@@ -9,7 +9,7 @@ const basicConfig = {
 		name: 'Yuki',
 		avatar: 'https://github.com/Suzmiya.png',
 		email: '',
-		homepage: 'https://shio.ink/',
+		homepage: 'https://yuki.hk/',
 	},
 	copyright: {
 		abbr: 'CC BY-NC-SA 4.0',
@@ -20,7 +20,7 @@ const basicConfig = {
 	language: 'zh-CN',
 	timeEstablished: '2026-06-13',
 	timeZone: 'Asia/Shanghai',
-	url: 'https://shio.ink/',
+	url: 'https://yuki.hk/',
 	defaultCategory: '未分类',
 }
 
