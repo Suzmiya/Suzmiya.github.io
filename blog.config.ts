@@ -1,12 +1,12 @@
 import type { FeedEntry } from './app/types/feed'
 
 const basicConfig = {
-	title: "Shio's Blog",
-	subtitle: "Shio's Blog",
+	title: "Yuki's Blog",
+	subtitle: "Yuki's Blog",
 	// 长 description 利好于 SEO
-	description: "Shio's Blog — 记录技术与生活",
+	description: "Yuki's Blog — 记录技术与生活",
 	author: {
-		name: 'Shio',
+		name: 'Yuki',
 		avatar: 'https://github.com/Suzmiya.png',
 		email: '',
 		homepage: 'https://shio.ink/',
@@ -88,7 +88,7 @@ const blogConfig = {
 /** 用于生成 OPML 和友链页面配置 */
 export const myFeed: FeedEntry = {
 	author: blogConfig.author.name,
-	sitenick: 'Shio',
+	sitenick: 'Yuki',
 	title: blogConfig.title,
 	desc: blogConfig.subtitle || blogConfig.description,
 	link: blogConfig.url,
@@ -97,7 +97,7 @@ export const myFeed: FeedEntry = {
 	avatar: blogConfig.author.avatar,
 	archs: ['Nuxt', 'Vercel'],
 	date: blogConfig.timeEstablished,
-	comment: 'Shio 的个人博客',
+	comment: 'Yuki 的个人博客',
 }
 
 export default blogConfig
