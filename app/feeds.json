@@ -1,11 +1,17 @@
 [
   {
-    "author": "Eula",
-    "title": "Eula",
-    "link": "https://www.eula.top/",
-    "icon": "https://eula.top/favicon.ico",
-    "avatar": "https://mdsp3.qhimg.com/t118a9afd1ad50658eaef376672.gif",
-    "archs": [],
-    "date": "2026-12-25"
+    "name": "网上邻居",
+    "desc": "欢迎来串门！",
+    "entries": [
+      {
+        "author": "Eula",
+        "title": "Eula",
+        "link": "https://www.eula.top/",
+        "icon": "https://eula.top/favicon.ico",
+        "avatar": "https://mdsp3.qhimg.com/t118a9afd1ad50658eaef376672.gif",
+        "archs": [],
+        "date": "2026-12-25"
+      }
+    ]
   }
 ]
