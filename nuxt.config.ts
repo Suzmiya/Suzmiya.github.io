@@ -44,7 +44,13 @@ export default defineNuxtConfig({
 				separator: '|',
 			},
 			titleTemplate: `%s %separator ${blogConfig.title}`,
-			script: blogConfig.scripts,
+			script: [
+				...blogConfig.scripts,
+				...(blogConfig.twikoo.envId ? [{
+					src: 'https://cdn.jsdelivr.net/npm/twikoo@1.6.41/dist/twikoo.all.min.js',
+					defer: true,
+				}] : []),
+			],
 		},
 		rootAttrs: {
 			id: 'blog-root',

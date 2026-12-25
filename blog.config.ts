@@ -90,8 +90,9 @@ const blogConfig = {
 
 	/** 评论服务请自行配置 */
 	twikoo: {
-		envId: '',
-		preload: '',
+		// 当前使用 Twikoo 公共环境。后续可迁移到自己的 Vercel 地址。
+		envId: 'https://twikoo.vercel.app',
+		preload: 'https://cdn.jsdelivr.net',
 	},
 }
 

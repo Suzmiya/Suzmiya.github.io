@@ -54,10 +54,24 @@ function confirmOpen() {
 }
 
 onMounted(() => {
-	window.twikoo?.init?.({
+	if (!appConfig.twikoo?.envId)
+		return
+	if (!window.twikoo?.init) {
+		const target = document.querySelector('#twikoo')
+		if (target)
+			target.innerHTML = '<p>评论服务加载失败，请稍后刷新。</p>'
+		return
+	}
+	Promise.resolve(window.twikoo.init({
 		envId: appConfig.twikoo?.envId,
 		// twikoo 会把挂载后的元素变为 #twikoo
 		el: '#twikoo',
+		path: window.location.pathname,
+		lang: 'zh-CN',
+	})).catch(() => {
+		const target = document.querySelector('#twikoo')
+		if (target)
+			target.innerHTML = '<p>评论暂时无法加载，请稍后刷新。</p>'
 	})
 })
 </script>
@@ -107,7 +121,8 @@ onMounted(() => {
 	</Tooltip>
 
 	<div id="twikoo">
-		<p>评论加载中...</p>
+		<p v-if="appConfig.twikoo?.envId">评论加载中...</p>
+		<p v-else>评论区尚未配置。</p>
 	</div>
 </section>
 </template>
