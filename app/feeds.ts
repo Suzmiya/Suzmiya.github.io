@@ -6,8 +6,8 @@ import managedLinks from './feeds.json'
 export default [
 	// #region Clarity
 	{
-		name: '清晰体验',
-		desc: '使用 Clarity 博客主题构建的网站。',
+		name: '网上邻居',
+		desc: '欢迎来串门！',
 		entries: [
 			myFeed,
 			...managedLinks,
