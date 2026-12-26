@@ -7,11 +7,11 @@
         "author": "Eula",
         "title": "Eula",
         "link": "https://www.eula.top/",
+        "feed": "https://www.eula.top/feed/",
         "icon": "https://mdsp3.qhimg.com/t118a9afd1ad50658eaef376672.gif",
         "avatar": "https://mdsp3.qhimg.com/t118a9afd1ad50658eaef376672.gif",
         "archs": [],
-        "date": "2026-12-25",
-        "feed": "https://www.eula.top/feed/"
+        "date": "2026-12-25"
       }
     ]
   }
