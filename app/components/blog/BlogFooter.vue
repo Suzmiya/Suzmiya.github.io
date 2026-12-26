@@ -17,7 +17,7 @@ const appConfig = useAppConfig()
 			</menu>
 		</div>
 	</nav>
-	<p v-html="appConfig.footer.copyright" />
+	<p v-text="appConfig.footer.copyright" />
 </footer>
 </template>
 

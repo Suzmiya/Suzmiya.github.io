@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { myFeed } from '~~/blog.config'
-import feeds from '~/feeds'
+import feeds from '~/feeds.json'
 
 const appConfig = useAppConfig()
 
@@ -45,17 +45,17 @@ const copyFields = {
 	</template>
 	<template #tab2>
 		<ContentRenderer
-			v-if="postLink"
+			v-if="postLink && appConfig.twikoo.envId"
 			:value="postLink"
 			class="article"
 		/>
 		<p v-else class="text-center">
-			可于 link.md 配置友链补充说明。
+			评论服务配置中，暂缓接受友链申请。
 		</p>
 	</template>
 </Tab>
 
-<PostComment />
+<PostComment v-if="appConfig.twikoo.envId" />
 </template>
 
 <style scoped>

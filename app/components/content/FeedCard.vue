@@ -7,6 +7,7 @@ import { Temporal } from 'temporal-polyfill'
 const props = defineProps<FeedEntry>()
 
 const appConfig = useAppConfig()
+const destination = computed(() => props.link === appConfig.url ? '/' : props.link)
 const mounted = useMounted()
 const route = useRoute()
 const isInspect = computed(() => import.meta.dev && route.query.inspect !== undefined)
@@ -40,7 +41,7 @@ function getInspectStyle(src: string): CSSProperties {
 	<UtilLink
 		class="feed-card gradient-card"
 		data-transition-enter
-		:to="error ? undefined : link"
+		:to="error ? undefined : destination"
 		rel="noopener"
 		:data-error="error"
 	>

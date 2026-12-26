@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { arch, env, version as nodeVersion, platform } from 'node:process'
 import { pathToFileURL } from 'node:url'
@@ -213,6 +214,8 @@ ${packageJson.homepage}
 `)
 		},
 		'content:file:afterParse': (ctx) => {
+			ctx.content.hasSummary = /^---\r?\n[\s\S]*?\n---/.exec(ctx.file.body)?.[0].match(/^description:\s*\S/m) != null
+			ctx.content.sourceHash = createHash('sha256').update(ctx.file.body.replace(/\r\n/g, '\n')).digest('hex')
 			const { permalink, path } = ctx.content as Record<string, string | undefined>
 			// 优先使用自定义链接（permalink/abbrlink），其次隐藏基于文件路由的 URL 中的 /posts 前缀
 			if (permalink)
@@ -230,7 +233,7 @@ ${packageJson.homepage}
 		clientBundle: {
 			includeCustomCollections: true,
 			scan: {
-				globInclude: ['app/**/*.{vue,jsx,tsx,ts}', 'shared/**/*.ts', 'content/**/*.{md,mdc,mdx,yml,yaml}', 'blog.config.ts'],
+				globInclude: ['app/**/*.{vue,jsx,tsx,ts}', 'shared/**/*.ts', 'content/**/*.{md,mdc,mdx,yml,yaml}', 'blog.config.ts', 'site.json'],
 			},
 		},
 	},

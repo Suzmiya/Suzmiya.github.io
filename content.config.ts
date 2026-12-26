@@ -29,6 +29,8 @@ export interface ArticleSchema {
 }
 
 const articleSchema = z.object({
+	sourceHash: z.string().optional(),
+	hasSummary: z.boolean().optional(),
 	title: z.string().optional(),
 	description: z.string().optional(),
 	date: z.string().optional(),

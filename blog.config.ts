@@ -1,24 +1,20 @@
 import type { FeedEntry } from './app/types/feed'
+import site from './site.json'
 
 const basicConfig = {
-	title: 'Yuki\'s Blog',
-	subtitle: 'Yuki\'s Blog',
-	// 长 description 利好于 SEO
-	description: 'Yuki\'s Blog — 记录技术与生活',
+	title: site.title,
+	subtitle: site.subtitle,
+	description: site.description,
 	author: {
-		name: 'Yuki',
-		avatar: 'https://github.com/Suzmiya.png',
+		name: site.author,
+		avatar: site.avatar,
 		email: '',
 		homepage: 'https://yuki.hk/',
 	},
-	copyright: {
-		abbr: 'CC BY-NC-SA 4.0',
-		name: '署名-非商业性使用-相同方式共享 4.0 国际',
-		url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans',
-	},
-	favicon: 'https://github.com/Suzmiya.png',
+	copyright: site.copyright,
+	favicon: site.favicon,
 	language: 'zh-CN',
-	timeEstablished: '2026-06-13',
+	timeEstablished: site.timeEstablished,
 	timeZone: 'Asia/Shanghai',
 	url: 'https://yuki.hk/',
 	defaultCategory: '未分类',
@@ -31,19 +27,7 @@ const blogConfig = {
 	...basicConfig,
 
 	article: {
-		categories: {
-			[basicConfig.defaultCategory]: { icon: 'tabler:circle-dashed' },
-			/** 实践可复用操作经验：工具/系统/部署/排障 */
-			技术: { icon: 'tabler:mouse', color: '#33aaff' },
-			/** 编程：代码实现/工程实践/开发方法 */
-			开发: { icon: 'tabler:code', color: '#7777ff' },
-			/** 安全：漏洞/CTF/恶意软件/安全事件分析 */
-			安全: { icon: 'tabler:bug', color: '#ff7733' },
-			/** 思考：观点讨论/复盘反思/行业或产品观察 */
-			杂谈: { icon: 'tabler:message', color: '#33bbaa' },
-			/** 记录叙事：个人经历/校园家庭/日常片段 */
-			生活: { icon: 'tabler:leaf', color: '#ff7777' },
-		},
+		categories: Object.fromEntries(site.categories.map(({ name, icon, color }) => [name, { icon, color }])),
 		/** 文章版式，首个为默认版式 */
 		types: {
 			tech: {},
@@ -66,9 +50,9 @@ const blogConfig = {
 	/** 博客 Atom 订阅源 */
 	feed: {
 		/** 订阅源最大文章数量 */
-		limit: 50,
+		limit: site.feedLimit,
 		/** 订阅源是否启用XSLT样式 */
-		enableStyle: true,
+		enableStyle: site.feedStyle,
 	},
 
 	/** 向 <head> 中添加脚本 */
@@ -85,13 +69,12 @@ const blogConfig = {
 		 * 使用 SQL LIKE 语法：% 匹配任意长度字符，_ 匹配单个字符
 		 * 多个范围取并集，如 ['posts/%', 'book/%']
 		 */
-		includePaths: [] as string[],
+		includePaths: ['posts/%'],
 	},
 
 	/** 评论服务请自行配置 */
 	twikoo: {
-		// 当前使用 Twikoo 公共环境。后续可迁移到自己的 Vercel 地址。
-		envId: 'https://twikoo.vercel.app',
+		envId: site.comments,
 		preload: 'https://cdn.jsdelivr.net',
 	},
 }
@@ -99,7 +82,7 @@ const blogConfig = {
 /** 用于生成 OPML 和友链页面配置 */
 export const myFeed: FeedEntry = {
 	author: blogConfig.author.name,
-	sitenick: 'Yuki',
+	sitenick: blogConfig.author.name,
 	title: blogConfig.title,
 	desc: blogConfig.subtitle || blogConfig.description,
 	link: blogConfig.url,
@@ -108,7 +91,7 @@ export const myFeed: FeedEntry = {
 	avatar: blogConfig.author.avatar,
 	archs: ['Nuxt', 'Vercel'],
 	date: blogConfig.timeEstablished,
-	comment: 'Yuki 的个人博客',
+	comment: blogConfig.description,
 }
 
 export default blogConfig

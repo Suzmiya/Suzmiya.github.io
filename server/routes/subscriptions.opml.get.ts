@@ -1,6 +1,6 @@
 import type { FeedEntry, FeedGroup } from '~/types/feed'
 import XmlBuilder from 'fast-xml-builder'
-import blogConfig, { myFeed } from '~~/blog.config'
+import blogConfig from '~~/blog.config'
 import feeds from '~/feeds'
 
 const runtimeConfig = useRuntimeConfig()
@@ -27,17 +27,14 @@ function flattenGroups(groups: FeedGroup[]) {
 }
 
 export default defineEventHandler(async (_e) => {
-	const outlines = [
-		mapEntry(myFeed),
-		...flattenGroups(feeds),
-	]
+	const outlines = Array.from(new Map(flattenGroups(feeds).map(entry => [entry.$xmlUrl, entry])).values())
 
 	const opml = {
 		$version: '2.0',
 		head: {
 			title: `${blogConfig.title}的友链订阅`,
 			dateCreated: toZonedTemporal(blogConfig.timeEstablished).toInstant().toString(),
-			dateModified: runtimeConfig.public.buildTime,
+			dateModified: new Date(String(runtimeConfig.public.buildTime).split('[')[0]!).toUTCString(),
 			ownerName: blogConfig.author.name,
 			ownerEmail: blogConfig.author.email,
 			ownerId: blogConfig.author.homepage,

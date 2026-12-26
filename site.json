@@ -1,0 +1,94 @@
+{
+  "title": "Yuki's Blog",
+  "subtitle": "写点代码，记点生活。",
+  "description": "Yuki 的个人博客，记录小游戏开发、工具使用和日常生活。",
+  "author": "Yuki",
+  "avatar": "https://github.com/Suzmiya.png",
+  "favicon": "https://github.com/Suzmiya.png",
+  "timeEstablished": "2026-06-13",
+  "birthYear": 2002,
+  "copyright": {
+    "abbr": "CC BY-NC-SA 4.0",
+    "name": "署名-非商业性使用-相同方式共享 4.0 国际",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"
+  },
+  "categories": [
+    {
+      "name": "未分类",
+      "icon": "tabler:circle-dashed",
+      "color": "#888888"
+    },
+    {
+      "name": "技术",
+      "icon": "tabler:mouse",
+      "color": "#33aaff"
+    },
+    {
+      "name": "开发",
+      "icon": "tabler:code",
+      "color": "#7777ff"
+    },
+    {
+      "name": "安全",
+      "icon": "tabler:bug",
+      "color": "#ff7733"
+    },
+    {
+      "name": "杂谈",
+      "icon": "tabler:message",
+      "color": "#33bbaa"
+    },
+    {
+      "name": "生活",
+      "icon": "tabler:leaf",
+      "color": "#ff7777"
+    }
+  ],
+  "perPage": 10,
+  "showTitle": true,
+  "randomInGroup": true,
+  "feedLimit": 50,
+  "feedStyle": true,
+  "comments": "",
+  "nav": [
+    {
+      "text": "文章",
+      "icon": "tabler:files",
+      "url": "/"
+    },
+    {
+      "text": "友链",
+      "icon": "tabler:link",
+      "url": "/link"
+    },
+    {
+      "text": "归档",
+      "icon": "tabler:archive",
+      "url": "/archive"
+    }
+  ],
+  "footer": [
+    {
+      "group": "探索",
+      "icon": "tabler:rss",
+      "text": "Atom订阅",
+      "url": "/atom.xml"
+    },
+    {
+      "group": "社交",
+      "icon": "tabler:brand-github",
+      "text": "Suzmiya",
+      "url": "https://github.com/Suzmiya"
+    }
+  ],
+  "log": [
+    {
+      "label": "2026-12-25",
+      "value": "发布第一篇文章"
+    },
+    {
+      "label": "2026-06-13",
+      "value": "博客上线"
+    }
+  ]
+}

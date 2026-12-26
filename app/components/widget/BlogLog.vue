@@ -1,13 +1,9 @@
 <script setup lang="ts">
-const { timeEstablished } = useAppConfig()
-
-const blogLog = [
-	{ label: timeEstablished, value: '发布第一篇文章' },
-]
+import site from '~~/site.json'
 </script>
 
 <template>
 <BlogWidget card title="更新日志">
-	<ZDlGroup size="large" :items="blogLog" />
+	<ZDlGroup size="large" :items="site.log" />
 </BlogWidget>
 </template>

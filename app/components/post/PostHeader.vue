@@ -39,7 +39,7 @@ const { copy, copied } = useCopy(shareText)
 			/>
 
 			<UtilDate
-				v-if="updated && isTimeDiffSignificant(date, updated, 1)"
+				v-if="updated && date?.slice(0, 10) !== updated.slice(0, 10) && isTimeDiffSignificant(date, updated, 1)"
 				v-tip
 				:tip-transform="d => `修改于${d}`"
 				:date="updated"

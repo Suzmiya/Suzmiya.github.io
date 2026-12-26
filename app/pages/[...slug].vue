@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const appConfig = useAppConfig()
 const route = useRoute()
 const contentPath = useContentPath().value
 
@@ -16,6 +17,7 @@ const asideWidgetNames = computed<WidgetName[]>(() => {
 const { widgets } = useWidgets(asideWidgetNames)
 
 if (post.value) {
+	useHead({ meta: [{ name: 'article-revision', content: post.value.sourceHash }] })
 	useSeoMeta({
 		title: post.value.title,
 		ogType: 'article',
@@ -38,7 +40,7 @@ else {
 
 <template v-if="post">
 	<PostHeader v-bind="post" />
-	<PostExcerpt v-if="excerpt" :excerpt />
+	<PostExcerpt v-if="post.hasSummary && excerpt" :excerpt />
 	<!-- 正文使用纯透明度入场，保证 URL 锚点和目录测量不受位移影响。 -->
 	<ContentRenderer
 		class="article"
@@ -50,7 +52,7 @@ else {
 
 	<PostFooter v-bind="post" />
 	<PostSurround />
-	<PostComment />
+	<PostComment v-if="appConfig.twikoo.envId" />
 </template>
 
 <ZError

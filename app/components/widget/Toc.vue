@@ -7,6 +7,7 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate({
 	},
 })
 
+const appConfig = useAppConfig()
 const { toc } = useArticle()
 const scrollableEl = useTemplateRef('toc')
 const { tocOffsets, activeHeadingId } = useToc(toc, computed(() => scrollableEl.value?.body))
@@ -18,6 +19,7 @@ function hasHeading(tocTree: TocLink, heading?: string): boolean {
 
 <template>
 <BlogWidget
+	v-if="toc?.links.length"
 	ref="toc"
 	title="文章目录"
 	shrink
@@ -29,7 +31,7 @@ function hasHeading(tocTree: TocLink, heading?: string): boolean {
 			<Icon name="tabler:arrow-bar-to-up" />
 		</a>
 
-		<a href="#twikoo" aria-label="评论区">
+		<a v-if="appConfig.twikoo.envId" href="#twikoo" aria-label="评论区">
 			<Icon name="tabler:message-dots" />
 		</a>
 	</template>
@@ -53,13 +55,9 @@ function hasHeading(tocTree: TocLink, heading?: string): boolean {
 	</DefineTemplate>
 
 	<ReuseTemplate
-		v-if="toc?.links.length"
 		class="toc"
 		:toc-tree="toc.links"
 	/>
-	<p v-else class="no-toc">
-		暂无目录信息
-	</p>
 </BlogWidget>
 </template>
 

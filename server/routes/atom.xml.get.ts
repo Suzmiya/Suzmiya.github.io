@@ -34,7 +34,7 @@ function getUrl(path: string | undefined) {
 
 function renderContent(post: ContentCollectionItem) {
 	return [
-		post.image && `<img src="${post.image}" alt="${post.title}" />`,
+		post.image && `<img src="${getUrl(post.image)}" alt="${post.title}" />`,
 		post.description && `<p>${post.description}</p>`,
 		`<a class="view-full" href="${getUrl(post.path)}" target="_blank">点击查看全文</a>`,
 	].join(' ')
@@ -66,11 +66,11 @@ export default defineEventHandler(async (event) => {
 		$xmlns: 'http://www.w3.org/2005/Atom',
 		id: blogConfig.url,
 		title: blogConfig.title,
-		updated: runtimeConfig.public.buildTime,
+		updated: new Date(String(runtimeConfig.public.buildTime).split('[')[0]!).toISOString(),
 		description: blogConfig.description, // RSS 2.0
 		author: {
 			name: blogConfig.author.name,
-			email: blogConfig.author.email,
+			email: blogConfig.author.email || undefined,
 			uri: blogConfig.author.homepage,
 		},
 		link: [

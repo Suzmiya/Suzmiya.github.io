@@ -1,8 +1,9 @@
-import type { Nav, NavItem } from '~/types/nav'
+import type { Nav } from '~/types/nav'
 import { pascalCase } from 'es-toolkit/string'
 import { Temporal } from 'temporal-polyfill'
 import blogConfig from '~~/blog.config'
 import { name, version } from '~~/package.json'
+import site from '~~/site.json'
 
 // 图标查询：https://yesicon.app/tabler
 // 图标插件：https://marketplace.visualstudio.com/items?itemName=antfu.iconify
@@ -40,12 +41,12 @@ export default defineAppConfig({
 		/** 精选文章 Slide */
 		slide: {
 			/** 适合封面图无字时启用 */
-			showTitle: true,
+			showTitle: site.showTitle,
 		},
 
 		stats: {
 			/** 归档页面每年标题对应的年龄 */
-			birthYear: 2002,
+			birthYear: site.birthYear,
 			/** blog-stats widget 的预置文本 */
 			wordCount: '',
 		},
@@ -58,25 +59,13 @@ export default defineAppConfig({
 		/** 侧边栏底部图标导航 */
 		iconNav: [
 			{ icon: 'tabler:home', text: '个人主页', url: '/' },
-			{ icon: 'tabler:brand-github', text: 'GitHub: Suzmiya', url: 'https://github.com/Suzmiya' },
-			{ icon: 'tabler:rss', text: 'Atom订阅', url: '/atom.xml' },
-			{ icon: 'ri:subway-line', text: '开往 - 博客下一站', url: 'https://www.travellings.cn/go.html' },
-		] satisfies NavItem[],
-		/** 页脚站点地图 */
+			...site.footer,
+		],
 		nav: [
-			{
-				title: '探索',
-				items: [
-					{ icon: 'tabler:rss', text: 'Atom订阅', url: '/atom.xml' },
-					{ icon: 'ri:subway-line', text: '开往', url: 'https://www.travellings.cn/go.html' },
-				],
-			},
-			{
-				title: '社交',
-				items: [
-					{ icon: 'tabler:brand-github', text: 'Suzmiya', url: 'https://github.com/Suzmiya' },
-				],
-			},
+			...Array.from(new Set(site.footer.map(item => item.group)), title => ({
+				title,
+				items: site.footer.filter(item => item.group === title),
+			})),
 			{
 				title: '信息',
 				items: [
@@ -93,7 +82,7 @@ export default defineAppConfig({
 		/** 展示标题文本，否则展示纯 Logo */
 		showTitle: true,
 		subtitle: blogConfig.subtitle,
-		emojiTail: ['📄', '🦌', '🙌', '🐟', '🏖️'],
+		emojiTail: [] as string[],
 	},
 
 	/** 友链页面 */
@@ -101,23 +90,19 @@ export default defineAppConfig({
 		/** 无订阅源展示静音图标 */
 		remindNoFeed: true,
 		/** 友链分组内随机排序 */
-		randomInGroup: true,
+		randomInGroup: site.randomInGroup,
 	},
 
 	/** 左侧栏导航 */
 	nav: [
 		{
 			title: '',
-			items: [
-				{ icon: 'tabler:files', text: '文章', url: '/' },
-				{ icon: 'tabler:link', text: '友链', url: '/link' },
-				{ icon: 'tabler:archive', text: '归档', url: '/archive' },
-			],
+			items: site.nav,
 		},
 	] satisfies Nav,
 
 	pagination: {
-		perPage: 10,
+		perPage: site.perPage,
 		/** 默认排序方式，需要是 this.article.order 中的键名 */
 		sortOrder: 'date' as keyof typeof blogConfig.article.order,
 		/** 允许（普通/预览/归档）文章列表正序，开启后排序方式左侧图标可切换顺序 */
