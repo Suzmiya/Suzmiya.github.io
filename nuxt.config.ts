@@ -30,7 +30,7 @@ export default defineNuxtConfig({
 			link: [
 				{ rel: 'icon', href: blogConfig.favicon },
 				{ rel: 'alternate', type: 'application/atom+xml', href: '/atom.xml' },
-				{ rel: 'preconnect', href: blogConfig.twikoo.preload },
+				...(blogConfig.twikoo.envId ? [{ rel: 'preconnect', href: blogConfig.twikoo.preload }] : []),
 				{ rel: 'stylesheet', href: 'https://s4.zstatic.net/npm/katex@0.16.47/dist/katex.min.css' },
 				// "InterVariable", "Inter"
 				{ rel: 'stylesheet', href: 'https://s4.zstatic.net/npm/inter-ui@4.1.1/inter-variable.css' },
@@ -49,7 +49,7 @@ export default defineNuxtConfig({
 				...blogConfig.scripts,
 				...(blogConfig.twikoo.envId
 					? [{
-							src: 'https://cdn.jsdelivr.net/npm/twikoo@1.6.41/dist/twikoo.all.min.js',
+							src: 'https://cdn.jsdelivr.net/npm/twikoo@2.0.22/dist/twikoo.min.js',
 							defer: true,
 						}]
 					: []),
