@@ -54,12 +54,17 @@ function confirmOpen() {
 }
 
 onMounted(() => {
+	const target = document.querySelector('#twikoo')
+	if (!target)
+		return
+	if (window.location.hostname === 'preview.invalid') {
+		target.textContent = '请前往线上博客查看评论。'
+		return
+	}
 	if (!appConfig.twikoo?.envId)
 		return
 	if (!window.twikoo?.init) {
-		const target = document.querySelector('#twikoo')
-		if (target)
-			target.innerHTML = '<p>评论服务加载失败，请稍后刷新。</p>'
+		target.innerHTML = '<p>评论服务加载失败，请稍后刷新。</p>'
 		return
 	}
 	Promise.resolve(window.twikoo.init({
@@ -69,9 +74,7 @@ onMounted(() => {
 		path: window.location.pathname,
 		lang: 'zh-CN',
 	})).catch(() => {
-		const target = document.querySelector('#twikoo')
-		if (target)
-			target.innerHTML = '<p>评论暂时无法加载，请稍后刷新。</p>'
+		target.innerHTML = '<p>评论暂时无法加载，请稍后刷新。</p>'
 	})
 })
 </script>
@@ -121,8 +124,12 @@ onMounted(() => {
 	</Tooltip>
 
 	<div id="twikoo">
-		<p v-if="appConfig.twikoo?.envId">评论加载中...</p>
-		<p v-else>评论区尚未配置。</p>
+		<p v-if="appConfig.twikoo?.envId">
+			评论加载中...
+		</p>
+		<p v-else>
+			评论区尚未配置。
+		</p>
 	</div>
 </section>
 </template>
