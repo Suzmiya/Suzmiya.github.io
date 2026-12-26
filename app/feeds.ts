@@ -3,11 +3,7 @@ import type { FeedGroup } from '../app/types/feed'
 import { myFeed } from '../blog.config'
 import managedGroups from './feeds.json'
 
-const groups = Array.isArray(managedGroups) && managedGroups.every(group => group?.entries)
-	? managedGroups
-	: [{ name: '网上邻居', desc: '欢迎来串门！', entries: Array.isArray(managedGroups) ? managedGroups : [] }]
-
-export default groups.map((group, index) => ({
+export default managedGroups.map((group, index) => ({
 	...group,
 	entries: index === 0 ? [myFeed, ...group.entries] : group.entries,
 })) satisfies FeedGroup[]
