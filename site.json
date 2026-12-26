@@ -49,7 +49,7 @@
   "randomInGroup": true,
   "feedLimit": 50,
   "feedStyle": true,
-  "comments": "",
+  "comments": "https://yuki-hk-twikoo.vercel.app",
   "nav": [
     {
       "text": "文章",
