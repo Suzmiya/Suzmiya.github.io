@@ -25,7 +25,13 @@ const [pm, pmVersion] = packageManager.split('@') as [string, string]
 
 const service = computed(() => ([
 	...ci ? [{ label: '构建平台', value: ciPlatform }] : [],
-	{ label: '图片存储', value: () => [h(Icon, { name: 'tabler:brand-github' }), ' GitHub'] },
+	{
+		label: '图片存储',
+		value: () => h('a', { href: 'https://tucang.cc/', target: '_blank', rel: 'noopener noreferrer' }, [
+			h(Icon, { name: 'tabler:library-photo' }),
+			' 图仓',
+		]),
+	},
 	{ label: '软件协议', value: 'MIT' },
 	{ label: '文章许可', value: appConfig.copyright.abbr },
 	{ label: '规范域名', value: getDomain(appConfig.url) },
